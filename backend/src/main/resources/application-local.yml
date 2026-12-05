@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/investsphere}
+    username: ${SPRING_DATASOURCE_USERNAME:investsphere}
+    password: ${SPRING_DATASOURCE_PASSWORD:investsphere_dev_only}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+logging:
+  level:
+    org.springframework.security: INFO
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:SW52ZXN0U3BoZXJlLURldmVsb3BtZW50LU9ubHktU2VjcmV0LUtleS0yMDI2IQ==}

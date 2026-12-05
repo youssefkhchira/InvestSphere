@@ -1,0 +1,218 @@
+2026-12-04 03:24:59.881490+01:00 database: flush
+org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 13 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	... 8 more
+Caused by: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1468)
+	... 6 more
+2026-12-04 03:24:59.901042+01:00 jdbc[12]: 
+org.h2.message.DbException: General error: "General error: ""org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field """"time"""" because """"<local8>"""" is null [2.5.252/3]"" [50000-252]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.engine.Database.throwLastBackgroundException(Database.java:1841)
+	at org.h2.engine.SessionLocal.beforeCommitOrRollback(SessionLocal.java:783)
+	at org.h2.engine.SessionLocal.commit(SessionLocal.java:688)
+	at org.h2.command.Command.commitIfNonTransactional(Command.java:363)
+	at org.h2.command.Command.executeUpdate(Command.java:298)
+	at org.h2.command.Command.executeUpdate(Command.java:251)
+	at org.h2.engine.Engine.openSession(Engine.java:262)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:752)
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:731)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "General error: ""org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field """"time"""" because """"<local8>"""" is null [2.5.252/3]"" [50000-252]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 22 more
+Caused by: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	... 4 more
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 13 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	... 8 more
+	Suppressed: [CIRCULAR REFERENCE: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]]
+Caused by: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1468)
+	... 6 more
+2026-12-04 03:48:30.340600+01:00 database: flush
+org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.unlockAndCheckPanicCondition(MVStore.java:505)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:923)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:911)
+	at org.h2.mvstore.db.Store.flush(Store.java:249)
+	at org.h2.engine.Database.checkpoint(Database.java:2276)
+	at org.h2.engine.Database.onShutdown(Database.java:1180)
+	at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+	at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 12 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+		... 8 more
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 13 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]]
+Caused by: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1468)
+	... 6 more
+2026-12-04 03:48:30.381318+01:00 database: could not close the database
+org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+		... 8 more
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 13 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]]
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.unlockAndCheckPanicCondition(MVStore.java:505)
+		at org.h2.mvstore.MVStore.commit(MVStore.java:923)
+		at org.h2.mvstore.MVStore.commit(MVStore.java:911)
+		at org.h2.mvstore.db.Store.flush(Store.java:249)
+		at org.h2.engine.Database.checkpoint(Database.java:2276)
+		at org.h2.engine.Database.onShutdown(Database.java:1180)
+		at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+		at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 12 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]]
+Caused by: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1468)
+	... 6 more
+2026-12-04 03:48:30.463434+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: General error: "General error: ""org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field """"time"""" because """"<local8>"""" is null [2.5.252/3]"" [50000-252]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.engine.Database.throwLastBackgroundException(Database.java:1841)
+	at org.h2.engine.SessionLocal.close(SessionLocal.java:912)
+	at org.h2.jdbc.JdbcConnection.close(JdbcConnection.java:390)
+	at com.zaxxer.hikari.pool.PoolBase.quietlyCloseConnection(PoolBase.java:147)
+	at com.zaxxer.hikari.pool.HikariPool.lambda$closeConnection$1(HikariPool.java:462)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.unlockAndCheckPanicCondition(MVStore.java:505)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:923)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:911)
+	at org.h2.mvstore.db.Store.flush(Store.java:249)
+	at org.h2.engine.Database.checkpoint(Database.java:2276)
+	at org.h2.engine.Database.onShutdown(Database.java:1180)
+	at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+	at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 12 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+		... 8 more
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 13 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null [2.5.252/3]]
+	Suppressed: [CIRCULAR REFERENCE: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.NullPointerException: Cannot read field ""time"" because ""<local8>"" is null [2.5.252/3]" [50000-252]]
+Caused by: java.lang.NullPointerException: Cannot read field "time" because "<local8>" is null
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1468)
+	... 6 more

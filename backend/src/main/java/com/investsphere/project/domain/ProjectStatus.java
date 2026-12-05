@@ -1,0 +1,2 @@
+package com.investsphere.project.domain;
+public enum ProjectStatus { DRAFT, SUBMITTED, UNDER_REVIEW, APPROVED, PUBLISHED, FUNDING, FUNDED, REJECTED, SUSPENDED, COMPLETED, CANCELLED }

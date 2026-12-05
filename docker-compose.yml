@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: investsphere-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: investsphere
+      POSTGRES_USER: investsphere
+      POSTGRES_PASSWORD: investsphere_dev_only
+    ports:
+      - "5433:5432"
+    volumes:
+      - investsphere_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U investsphere -d investsphere"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  investsphere_pgdata:
